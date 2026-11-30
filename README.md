@@ -128,7 +128,7 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
 | **Core Engineer and Code Owner** | Everything a contributor can, plus release checks and approvals in restricted areas |
 | **Sponsor** | A core engineer, assigned by rotation, who reads a contributor's code and checks their change in production with them |
 | **Release Captain** | Runs the daily release, owns rollback calls, does the weekly sample |
-| **Tech Lead** | Reviews contributor access each quarter and, with Product, sets the sprint objective |
+| **Tech Lead** | Owns contributor onboarding and offboarding, reviews contributor access each quarter and, with Product, sets the sprint objective |
 
 ### The route of a change
 
@@ -155,7 +155,7 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
 
    Then they approve and merge. If every core engineer has a change in the release, two of them approve.
 7. **Deploy.** The daily release runs **Monday to Thursday at 16:00 Madrid**. There are no Friday deploys except fixes and rollbacks. Each release is tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
-8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message with the version tag and tickets. Within 30 minutes each committer confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
+8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message in `#engineering_dev` with the version tag and tickets. Within 30 minutes each committer confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
 
 **If it fails, roll back.** See [Rollback, urgent fix and break-glass](#rollback-urgent-fix-and-break-glass).
 
@@ -194,7 +194,7 @@ When working in a project it is important to follow a branching strategy that al
 We follow the [route of a change](#the-route-of-a-change) in the release protocol:
 
 - `staging` is always releasable, because every release ships all of it. `main` is production.
-- In repos with `staging`, create every branch from `staging`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/1234567890-new-button`). The `<type>` uses the commit types below.
+- In repos with `staging`, create every branch from `staging`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/12345678901-new-button`, with the Monday item id, never the board id). The `<type>` uses the commit types below.
 - Commit to that branch and push it regularly.
 - Open a pull request to `staging` using the template. Keep it under 2,000 changed lines.
 - Merging to `staging` deploys to staging. After the staging check passes, the change waits for the daily release.
