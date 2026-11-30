@@ -106,7 +106,7 @@ Our tool for handling personal development is [Ninety](https://www.ninety.io/). 
 
 ## Release protocol
 
-Owner: Project Manager and QA Lead (named on the [release protocol page](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md)). Last reviewed: 2026-11-24.
+Owner: Project Manager and QA Lead (named on the [release protocol page](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md)). Last reviewed: 2026-11-30.
 
 One track, two checkpoints. It applies to every repo that deploys to customers. Where it differs from an older rule in this repository, the protocol wins. Outside contributors should start with the [Contributor Guide](./ContributorGuide.md).
 
@@ -126,15 +126,15 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
 |---|---|
 | **Contributor** | Open PRs, merge to `staging` once approved. No production access |
 | **Core Engineer and Code Owner** | Everything a contributor can, plus release checks and approvals in restricted areas |
-| **Sponsor** | A core engineer who reads a contributor's code and checks their change in production with them |
+| **Sponsor** | A core engineer, assigned by rotation, who reads a contributor's code and checks their change in production with them |
 | **Release Captain** | Runs the daily release, owns rollback calls, does the weekly sample |
-| **Tech Lead** | Reviews contributor access each quarter and, with Product, sets the sprint objective |
+| **Tech Lead** | Owns contributor onboarding and offboarding, reviews contributor access each quarter and, with Product, sets the sprint objective |
 
 ### The route of a change
 
-1. **Ticket.** A Monday ticket with requirements, expected output, one owner, and a target date. A contributor's ticket also names the sponsor. Tag it `#fix` only for a fix. A `#fix` is high priority: it must be in production within 8 hours, or by the end of the day.
+1. **Ticket.** A Monday ticket on the Tasks or the Engineering Support board, with requirements, expected output, one owner, and a target date. A contributor's ticket also names the sponsor, assigned by rotation. Tag it `#fix` only for a fix. A `#fix` is high priority: it must be in production within 8 hours, or by the end of the day.
 2. **Plan.** Before any code, write a file-level plan with its rollback in the ticket. An engineer approves it first only when the change touches a [restricted area](#restricted-areas); the approver is then a Code Owner. A `#fix` needs three lines: the change, the expected result, the rollback.
-3. **Build.** In repos with `staging`, branch from `staging`. Other repos follow their own README or CLAUDE.md. Name the branch `<type>/<ticket-id>-<slug>` (for example `fix/1234567890-phone-validation`). Open **PR #1 to `staging`** using the template, with every section filled in.
+3. **Build.** In repos with `staging`, branch from `staging`. Other repos follow their own README or CLAUDE.md. Name the branch `<type>/<ticket-id>-<slug>` (for example `fix/12345678901-phone-validation`, with the Monday item id, never the board id). Open **PR #1 to `staging`** using the template, with every section filled in.
 4. **Checkpoint 1: AI code review.** CI runs (typecheck, lint, tests, build, secret scan) and Copilot reviews with the DearDoc instructions.
 
    | Copilot's verdict | What happens |
@@ -155,7 +155,7 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
 
    Then they approve and merge. If every core engineer has a change in the release, two of them approve.
 7. **Deploy.** The daily release runs **Monday to Thursday at 16:00 Madrid**. There are no Friday deploys except fixes and rollbacks. Each release is tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
-8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message with the version tag and tickets. Within 30 minutes each committer confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
+8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message in `#engineering_dev` with the version tag and tickets, or an update on their Monday ticket if they can't read that channel. Within 30 minutes each committer confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
 
 **If it fails, roll back.** See [Rollback, urgent fix and break-glass](#rollback-urgent-fix-and-break-glass).
 
@@ -194,7 +194,7 @@ When working in a project it is important to follow a branching strategy that al
 We follow the [route of a change](#the-route-of-a-change) in the release protocol:
 
 - `staging` is always releasable, because every release ships all of it. `main` is production.
-- In repos with `staging`, create every branch from `staging`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/1234567890-new-button`). The `<type>` uses the commit types below.
+- In repos with `staging`, create every branch from `staging`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/12345678901-new-button`, with the Monday item id, never the board id). The `<type>` uses the commit types below.
 - Commit to that branch and push it regularly.
 - Open a pull request to `staging` using the template. Keep it under 2,000 changed lines.
 - Merging to `staging` deploys to staging. After the staging check passes, the change waits for the daily release.
