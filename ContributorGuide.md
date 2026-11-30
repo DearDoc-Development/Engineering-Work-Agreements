@@ -1,8 +1,8 @@
 # Contributing to DearDoc: one page
 
-Owner: Project Manager and QA Lead (named on the [release protocol page](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md)). Last reviewed: 2026-11-24.
+Owner: Project Manager and QA Lead (named on the [release protocol page](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md)). Last reviewed: 2026-11-30.
 
-You're helping build healthcare software. These steps keep patients' data safe and keep your work moving. If anything is unclear, ask your **sponsor**, the DearDoc engineer named on your ticket.
+You're helping build healthcare software. These steps keep patients' data safe and keep your work moving. If anything is unclear, ask your **sponsor**, the DearDoc engineer assigned to your ticket. Sponsors are assigned automatically.
 
 This page follows the [release protocol](./README.md#release-protocol). If the two ever differ, the protocol wins.
 
