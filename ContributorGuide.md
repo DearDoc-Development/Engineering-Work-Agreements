@@ -27,7 +27,7 @@ This page follows the [release protocol](./README.md#release-protocol). If the t
 7. **Check it on staging.** End-to-end tests run on staging after every merge. For now it is checked by hand. Your sponsor checks it on staging by hand and records it in the pull request. Check it together: does it do what the ticket says, and does everything around it still work?
    - If it fails, your change is **reverted from `staging`** so it doesn't hold up everyone else. Fix it on a new branch from `staging` and open a new pull request.
 8. **After merge, it waits for the daily release.** Your change goes to production together with everything else on `staging`. The Release Captain opens the release pull request to `main`, and an engineer with no change in it checks and merges it. You don't need to do anything. A `#fix` is released as soon as it passes.
-9. **After it's live, you get a message** in `#engineering_dev` with the version tag and your tickets. Within 30 minutes, check your change in production through the UI, as a user, and note it on the ticket. Your sponsor confirms it was done.
+9. **After it's live, you get a message** in `#engineering_dev`, or as an update on your Monday ticket if you aren't in that channel, with the version tag and your tickets. Within 30 minutes, check your change in production through the UI, as a user, and note it on the ticket. Your sponsor confirms it was done.
 
 ## Working with AI tools
 
