@@ -126,13 +126,13 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
 |---|---|
 | **Contributor** | Open PRs, merge to `staging` once approved. No production access |
 | **Core Engineer and Code Owner** | Everything a contributor can, plus release checks and approvals in restricted areas |
-| **Sponsor** | A core engineer, assigned by rotation, who reads a contributor's code and checks their change in production with them |
+| **Sponsor** | A core engineer, assigned by rotation, who reads the code of a contributor's or an agent's logic change and checks it in production with its author. A ticket gets one when its owner, or anyone who commits to it, is not a core engineer. Every PR an agent writes on its own (for example the Copilot coding agent) gets one too, and the person who started the agent counts as its author. Nobody sponsors a ticket they own or committed to. Full rules: [Sponsors](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#sponsors) |
 | **Release Captain** | Runs the daily release, owns rollback calls, does the weekly sample |
 | **Tech Lead** | Owns contributor onboarding and offboarding, reviews contributor access each quarter and, with Product, sets the sprint objective |
 
 ### The route of a change
 
-1. **Ticket.** A Monday ticket on the Tasks or the Engineering Support board, with requirements, expected output, one owner, and a target date. A contributor's ticket also names the sponsor, assigned by rotation. Tag it `#fix` only for a fix. A `#fix` is high priority: it must be in production within 8 hours, or by the end of the day.
+1. **Ticket.** A Monday ticket on the Tasks or the Engineering Support board, with requirements, expected output, one owner, and a target date. A contributor's ticket also names the sponsor, assigned by rotation. Tag it `#fix` only for a fix. A `#fix` is high priority: it must be in production within 8 hours, or by the end of the day. From a support ticket, only the item id and a rewritten technical problem go into the branch, PR, commits, agent prompts and notices. The rewrite names no patient, practice, clinic or client, and holds no email addresses, phone numbers, account ids, URLs, screenshots, attachments or Salesforce case numbers. An agent never starts from the raw support ticket, only from the rewritten problem.
 2. **Plan.** Before any code, write a file-level plan with its rollback in the ticket. An engineer approves it first only when the change touches a [restricted area](#restricted-areas); the approver is then a Code Owner. A `#fix` needs three lines: the change, the expected result, the rollback.
 3. **Build.** In repos with `staging`, branch from `staging`. Other repos follow their own README or CLAUDE.md. Name the branch `<type>/<ticket-id>-<slug>` (for example `fix/12345678901-phone-validation`, with the Monday item id, never the board id). Open **PR #1 to `staging`** using the template, with every section filled in.
 4. **Checkpoint 1: AI code review.** CI runs (typecheck, lint, tests, build, secret scan) and Copilot reviews with the DearDoc instructions.
@@ -144,16 +144,17 @@ One track, two checkpoints. It applies to every repo that deploys to customers. 
    | High | Fix it. Copilot re-reviews, and a teammate must approve |
    | Restricted area | A Code Owner must approve |
 
-   If an outside contributor's change touches logic (anything beyond copy, styling, layout, tests, or docs), the sponsor reads the code and approves before it merges. A `#fix` has one human review, by the engineer who merges the release to `main`, and that engineer reads the code.
+   If a contributor's or an agent's change touches logic (anything beyond copy, styling, layout, tests, or docs), the sponsor reads the code and approves before it merges. A `#fix` has one human review, by the engineer who merges the release to `main`, and that engineer reads the code.
 5. **Staging.** Merging deploys to staging, and E2E tests run after every merge. Until the testing agent exists, the author (the sponsor, for a contributor) checks by hand against the ticket and records what they saw in the PR. If it passes, the change waits on `staging` for the next release. If it fails, it is reverted from `staging` straight away, and the author fixes it on a new branch from `staging` with a new PR.
 6. **Checkpoint 2: release check.** The Release Captain opens a release PR from `staging` to `main`. An engineer with no change of their own in the release checks that:
-   - every change matches its ticket, and nothing else is in it;
+   - every change matches its ticket, nothing else is in it, and nothing from a support ticket beyond its item id and rewritten problem is in a branch name, PR or commit;
    - each change was approved by Copilot or a person in its place, no High finding is open, and restricted areas have Code Owner approval;
    - E2E passed on the exact staging commit being released;
    - each change has its rollback written, and data changes add first, remove later;
-   - for a contributor's logic change, a core engineer has read the code: the sponsor, or for a `#fix`, you.
+   - for a contributor's or an agent's logic change, a core engineer has read the code: the sponsor, or for a `#fix`, you;
+   - every contributor ticket and every PR written by an agent has a sponsor who meets the [Sponsors](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#sponsors) rules.
 
-   Then they approve and merge. If every core engineer has a change in the release, two of them approve.
+   A change written by an agent you started counts as your own. Then they approve and merge. If every core engineer has a change in the release, two of them approve.
 7. **Deploy.** The daily release runs **Monday to Thursday at 16:00 Madrid**. There are no Friday deploys except fixes and rollbacks. Each release is tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
 8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message in `#engineering_dev` with the version tag and tickets, or an update on their Monday ticket if they can't read that channel. Within 30 minutes each committer confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
 
