@@ -134,7 +134,7 @@ The [In force today](https://github.com/DearDoc-Development/deardoc-engteam-wiki
 | **Sponsor** | A core engineer, assigned by rotation, who reads the code of a contributor's or an agent's logic change and checks it in production with its author. A ticket gets one when its owner, or anyone who commits to it, is not a core engineer. Every PR an agent writes on its own (for example the Copilot coding agent) gets one too, and the person who started the agent counts as its author. Nobody sponsors a ticket they own or committed to. Full rules: [Sponsors](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#sponsors) |
 | **Pilot** | The core engineer on duty that week, by rotation. Promotes `dev` to `staging` in DashOne, approves and merges PRs to `main`, reviews and deploys fixes, sends deploy messages, watches production and owns rollback calls. Full rules: [Pilot](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#pilot) |
 | **Release Captain** | Keeps the release calendar, including the Pilot rota, and does the weekly sample |
-| **Derek** | An AI agent that merges approved PRs into `dev` in DashOne. Never approves, and never merges a draft, a High finding, failing CI, a restricted area, or a change still waiting for its sponsor |
+| **Derek** | An AI agent (being built) that merges approved PRs into `dev` in DashOne. Never approves, and never merges a draft, a High finding, failing CI, a restricted area, or a change still waiting for its sponsor |
 | **Tech Lead** | Owns contributor onboarding and offboarding, reviews contributor access each quarter and, with Product, sets the sprint objective |
 
 ### The route of a change
@@ -155,24 +155,27 @@ The [In force today](https://github.com/DearDoc-Development/deardoc-engteam-wiki
    |---|---|---|
    | Clean or Low | Merge (Derek, in DashOne `dev`) | Merge to `staging` |
    | Medium | Fix it, or answer it in the PR with a reason. Then merge | Merge to `staging` |
-   | High | Fix it. Copilot re-reviews, and a Code Owner must approve | Moves to Regular |
+   | High | Fix it. Copilot re-reviews. Then a Code Owner approves (DashOne `dev`) or a teammate approves (other repos) | Moves to Regular |
    | Restricted area | A Code Owner must approve | Moves to Regular |
+   | Data or schema change, or over 2,000 lines | As above | Moves to Regular |
+
+   A fix that moves to Regular in DashOne is retargeted to `dev`. A Medium is answered only by a person's reply, never a bot's.
 
    If a contributor's or an agent's change touches logic (anything beyond copy, styling, layout, tests, or docs), the sponsor reads the code and approves before it merges. A `#fix` or `#fast-track` has one human review, by the Pilot on the PR to `main`, who reads the code.
 5. **Test.**
-   - **DashOne, Regular:** in DashOne, a PR to `dev` is only opened when the change can reach production at any time, complete or behind a feature flag that is off by default; otherwise it stays a draft. Merging deploys to the dev environment. At 16:00 Madrid, and at 17:00 ET when needed, the Pilot tags `dev` and promotes it to `staging`, and E2E runs. If it fails, the whole promotion is reverted on `staging` and only the failing change on `dev`, and the committer and the Pilot are told.
+   - **DashOne, Regular** (in repos that have switched to `dev`): a PR to `dev` is only opened when the change can reach production at any time, complete or behind a feature flag that is off by default; otherwise it stays a draft. Merging deploys to the dev environment. At 16:00 Madrid, and at 17:00 ET when needed, the Pilot tags `dev` and promotes it to `staging`, and E2E runs. If it fails, the whole promotion is reverted on `staging` and only the failing change on `dev`, and the committer and the Pilot are told. Before the next promotion the Pilot reverts that revert on `staging`, or the changes that were fine never come back.
    - **Other repos, Regular:** merging deploys to staging, and E2E tests run after every merge. Until the testing agent exists, the author (the sponsor, for a contributor) checks by hand against the ticket and records what they saw in the PR. If it passes, the change waits on `staging` for the next release. If it fails, it is reverted from `staging` straight away, and the author fixes it on a new branch with a new PR.
-   - **Fast track / Fix:** after the merge to `staging`, E2E (or the manual check) runs. If it fails, fix it on the branch straight away, or revert it and open the PR again if it will take long. Pass or fail, the committer and the Pilot are told.
+   - **Fast track / Fix:** after the merge to `staging`, E2E (or the manual check) runs. If it fails, fix it straight away, with every new commit in a new PR to `staging`; or, if it will take long, revert it and start again on a new branch from `main`. Pass or fail, the committer and the Pilot are told. The PR to `main` uses the exact commit that passed on `staging`; keep the branch until it merges. Repos without `staging` record in the PR how the fix was checked instead.
 6. **Checkpoint 2: release check.** The PR to `main` is a release from `staging`, or a fix branch. The Pilot, if they have no change of their own in it, checks that:
    - every change matches its ticket, nothing else is in it, and nothing from a support ticket beyond its item id and rewritten problem is in a branch name, PR or commit;
    - each change was approved by Copilot or a person in its place, no High finding is open, and restricted areas have Code Owner approval;
-   - E2E passed on the exact staging commit being released, or, for a fix, on the staging merge that holds it;
+   - E2E passed on the exact staging commit being released, or, for a fix, on the staging merge that holds the same commit; for a release from `staging`, every fix on `main` has been merged back;
    - each change has its rollback written, and data changes add first, remove later;
    - for a contributor's or an agent's logic change, a core engineer has read the code: the sponsor, or for a `#fix` or `#fast-track`, you;
    - every contributor ticket and every PR written by an agent has a sponsor who meets the [Sponsors](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#sponsors) rules.
 
    A change written by an agent you started counts as your own. Then they approve and merge. If the Pilot has a change in it, another core engineer approves; if every core engineer has one, two of them approve. A person always approves a PR to `main`, because `main` deploys to production even when a feature is off.
-7. **Deploy.** Releases run **Monday to Thursday**: at 16:00 Madrid in repos without `dev`, and after the promotion's E2E passes in DashOne. A `#fix` or `#fast-track` is deployed by the Pilot within the working day, unless they find a High finding or a blocker; then `main` is merged back into `staging` (and `dev`). There are no Friday deploys except fixes and rollbacks. Each release is tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
+7. **Deploy.** Releases run **Monday to Thursday**: at 16:00 Madrid in repos without `dev`, and after the promotion's E2E passes in DashOne. A `#fix` or `#fast-track` is deployed by the Pilot within the working day, unless they find a High finding or a blocker; then the Pilot merges `main` back into `staging` (and `dev`). There are no Friday deploys except `#fix` changes and rollbacks. Each release is tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
 8. **Message and verify.** After every deploy, each committer and sponsor with a change in it gets a message in `#engineering_dev` with the version tag and tickets, or an update on their Monday ticket if they can't read that channel. Within 30 minutes each committer, sponsor or agent confirms the change in production and records it on the ticket. Contributors verify through the UI, and their sponsor confirms.
 
 **If it fails, roll back.** See [Rollback, urgent fix and break-glass](#rollback-urgent-fix-and-break-glass).
@@ -212,15 +215,15 @@ When working in a project it is important to follow a branching strategy that al
 We follow the [route of a change](#the-route-of-a-change) in the release protocol:
 
 - `staging` is always releasable, because every release ships all of it. `main` is production. DashOne repos also have `dev`, which receives regular work and has its own environment.
-- For regular work, create the branch from `dev` in DashOne and from `staging` in other repos with `staging`. A `#fix` or `#fast-track` branches from `main`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/12345678901-new-button`, with the Monday item id, never the board id). The `<type>` uses the commit types below.
+- For regular work, create the branch from `dev` in DashOne repos that have switched to it, and from `staging` otherwise. A `#fix` or `#fast-track` branches from `main`. Other repos follow their own README or CLAUDE.md. Name branches `<type>/<ticket-id>-<slug>` (for example `feat/12345678901-new-button`, with the Monday item id, never the board id). The `<type>` uses the commit types below.
 - Commit to that branch and push it regularly.
-- Open a pull request to the branch you started from (`dev` or `staging`; a fix goes to `staging`) using the template. Keep it under 2,000 changed lines. In DashOne, a PR to `dev` that isn't ready for production at any time stays a draft.
+- Open a pull request to the branch you started from (`dev` or `staging`; a fix goes to `staging`) using the template. Never open a PR from a branch cut from `dev` to `staging`. Keep it under 2,000 changed lines. In DashOne, a PR to `dev` that isn't ready for production at any time stays a draft.
 - Merging deploys to that branch's environment. In DashOne the Pilot promotes `dev` to `staging` with a version tag; elsewhere the change waits on `staging` for the daily release.
 - The PR to `main` comes from `staging`, or from a fix branch. The Pilot, or an engineer with no change in it, checks and merges it. Merging deploys to production. After a fix, `main` is merged back into `staging` (and `dev`).
 - Some protections are in force today and some are being set up. See [In force today](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#in-force-today) for which is which. Until a control exists, follow the rule by hand (see [In force today](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#in-force-today)).
 - Admins can't bypass `main` today. Code Owner review is being set up. Branch protection applies to everyone, including administrators. The only way around it is [break-glass](#rollback-urgent-fix-and-break-glass).
 - Customer-facing repos must have a `staging` branch and environment. A repo without one must add it. Until then it is an exception, tracked with a ticket. See [In force today](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md#in-force-today).
-- Delete the feature or fix branch after it is merged.
+- Delete the feature branch after it is merged. Keep a fix branch until its PR to `main` has merged.
 - `vanta_production` is not covered by the release protocol. Ask the Tech Lead how it applies to your repo before relying on it.
 
 ### Commits

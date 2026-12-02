@@ -36,7 +36,7 @@ The per-resource baselines in [Per-resource baselines](#per-resource-baselines) 
 
 Infrastructure work is not a separate track — it runs through the same gates as application code:
 
-- **Source control.** Terraform, IAM, and CI configuration are [restricted areas](./README.md#restricted-areas) in the [release protocol](./README.md#release-protocol). They need an approved plan, Code Owner approval on both PRs (to `staging` and to `main`), and a deploy with the Release Captain present. Infrastructure is a `feat`/`fix`/`chore` commit, never merged by bypassing branch protection.
+- **Source control.** Terraform, IAM, and CI configuration are [restricted areas](./README.md#restricted-areas) in the [release protocol](./README.md#release-protocol). They need an approved plan, Code Owner approval on every PR (to `dev` or `staging`, and to `main`), and a deploy with the Pilot present. Infrastructure is a `feat`/`fix`/`chore` commit, never merged by bypassing branch protection.
 - **Cronos cycles.** Provisioning belongs in Monday's initialization phase, so alarms and IAM land in the same cycle as the resource. Thursday's validation includes confirming the resource is green in Vanta. See [`cronos/`](./cronos).
 - **Plan approval.** New production resources, IAM changes, and anything touching the network perimeter are restricted areas: write the plan in the ticket and get the Code Owner's approval before applying.
 - **Documentation.** A new resource is documented in the owning repo's README per [TechnicalDocumentation.md](./TechnicalDocumentation.md) as part of the Friday finalization step.
@@ -150,7 +150,7 @@ resource "google_monitoring_alert_policy" "fn_errors" {
   }
   notification_channels = [google_monitoring_notification_channel.engineering.id]
   documentation {
-    content   = "A Cloud Run service is failing. Check its logs and Sentry; if it started after a deploy, roll back first (the `rollback` workflow is being built; until it exists, the Release Captain decides how). Owner: DearDoc Engineering."
+    content   = "A Cloud Run service is failing. Check its logs and Sentry; if it started after a deploy, roll back first (the `rollback` workflow is being built; until it exists, the Pilot decides how). Owner: DearDoc Engineering."
     mime_type = "text/markdown"
   }
 }
