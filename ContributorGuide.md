@@ -2,7 +2,7 @@
 
 Owner: Project Manager and QA Lead (named on the [release protocol page](https://github.com/DearDoc-Development/deardoc-engteam-wiki/blob/main/docs/team/processes/release-protocol.md)). Last reviewed: 2026-12-02.
 
-You're helping build healthcare software. These steps keep patients' data safe and keep your work moving. If anything is unclear, ask your **sponsor**, the DearDoc engineer assigned to your ticket. Sponsors are assigned by rotation.
+You're helping build healthcare software. These steps keep patients' data safe and keep your work moving. If anything is unclear, ask your **sponsor**, the DearDoc engineer assigned to your ticket. Sponsors are assigned by rotation. In the DashOne repos (dashboard frontend, backend and web integration) there is no sponsor: ask the **Pilot**, the engineer on duty that week, who reads your code before it goes to production. Wherever this page says sponsor, in DashOne read Pilot.
 
 This page follows the [release protocol](./README.md#release-protocol). If the two ever differ, the protocol wins.
 
@@ -23,7 +23,7 @@ This page follows the [release protocol](./README.md#release-protocol). If the t
    - **Clean or Low:** you can merge. In DashOne, Derek, our merge agent, merges it to `dev` for you.
    - **Medium:** fix it, or reply explaining why not. Then merge.
    - **High:** you must fix it. Copilot reviews again, and a teammate approves (a Code Owner, in DashOne `dev`).
-   - If you changed how something works (not only text, styling, layout, tests, or docs), your sponsor reads your code and approves before it merges.
+   - If you changed how something works (not only text, styling, layout, tests, or docs), your sponsor reads your code and approves before it merges. In DashOne, the Pilot reads it before it goes to production instead.
 7. **Check it on staging.** End-to-end tests run on staging after every merge; in DashOne, after the daily promotion from `dev`. For now it is checked by hand. Your sponsor checks it on staging by hand and records it in the pull request. Check it together: does it do what the ticket says, and does everything around it still work?
    - If it fails, your change is **reverted** so it doesn't hold up everyone else, and you and the Pilot (the engineer on duty that week) are told. Fix it on a new branch and open a new pull request. A `#fix` or `#fast-track` is fixed straight away instead: every new commit goes in a new pull request to `staging`.
 8. **After merge, it waits for the release.** Your change goes to production together with everything else on `staging`. The Pilot checks and merges the pull request to `main`. You don't need to do anything. A `#fix` or `#fast-track` goes to `main` on its own: the same branch opens a pull request to `main`, and the Pilot reviews and releases it within the working day.
