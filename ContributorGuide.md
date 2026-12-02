@@ -14,7 +14,7 @@ This page follows the [release protocol](./README.md#release-protocol). If the t
 
 ## Your change, step by step
 
-1. **Start from the ticket.** It tells you what's needed and what the result should look like. If it doesn't, ask before you start. Only a ticket tagged `#fix` is high priority: it must be live within 8 hours or by the end of the day, so start now and tell your sponsor.
+1. **Start from the ticket.** It tells you what's needed and what the result should look like. If it doesn't, ask before you start. If it's a support ticket, use only its item id and the problem rewritten in your own words in your branch, commits, pull request and AI prompts: no patient, practice, clinic or client names, email addresses, phone numbers, account ids, links, screenshots, attachments or Salesforce case numbers. Only a ticket tagged `#fix` is high priority: it must be live within 8 hours or by the end of the day, so start now and tell your sponsor.
 2. **Write a short plan** in the ticket: which files you will change, and how to undo it. For a `#fix`, three lines are enough: the change, the expected result, and the rollback. You only need to wait for approval if your change touches one of the restricted areas below.
 3. **Create a branch from `staging`.** Name it `<type>/<ticket-id>-<slug>`, like `feat/12345678901-new-button`. The ticket id is the Monday item id (Task ID or Bug ID), never the board id.
 4. **Keep it small.** One ticket, one change, under 2,000 changed lines. Don't fix other things you notice; tell your sponsor.
