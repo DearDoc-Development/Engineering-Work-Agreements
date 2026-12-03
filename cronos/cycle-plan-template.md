@@ -93,7 +93,7 @@ The plan goes in the Monday ticket. You may also keep a copy at `docs/projects/<
 
 - **Feature flag?** y/n. If yes, name it.
 - **Migration ordering?** ...
-- **How to roll back:** redeploy the previous version tag with the `rollback` workflow (being built; until it exists, the Release Captain decides how to roll back), plus any data steps (expand → contract). There are no Friday deploys except fixes and rollbacks, so plan the release for Monday to Thursday.
+- **How to roll back:** redeploy the previous version tag with the `rollback` workflow (being built; until it exists, the Pilot decides how to roll back), plus any data steps (expand → contract). There are no Friday deploys except `#fix` changes and rollbacks, so plan the release for Monday to Thursday.
 
 ## 11. Mission Control sign-off
 
