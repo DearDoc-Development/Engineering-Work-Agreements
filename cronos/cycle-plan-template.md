@@ -91,7 +91,7 @@ The plan goes in the Monday ticket. You may also keep a copy at `docs/projects/<
 
 ## 10. Rollout / rollback
 
-- **Feature flag?** y/n. If yes, name it.
+- **Feature flag?** y/n. If yes, name it, say where it is set (off when unset) and what users see while it is off. For a part of an `#epic`, name the parent ticket: the flag goes on only once every part is in production.
 - **Migration ordering?** ...
 - **How to roll back:** redeploy the previous version tag with the `rollback` workflow (being built; until it exists, the Pilot decides how to roll back), plus any data steps (expand → contract). There are no Friday deploys except `#fix` changes and rollbacks (a `#fast-track` ready on a Friday goes out on Monday), so plan the release for Monday to Thursday.
 
