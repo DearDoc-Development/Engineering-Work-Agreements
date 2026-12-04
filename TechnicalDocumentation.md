@@ -57,7 +57,7 @@ Describe the CI pipeline. There are no manual production steps, with one interim
 
 - Merging to `staging` deploys to staging. Merging the release PR from `staging` to `main` deploys to production.
 - Each production deploy is meant to be tagged `vYYYY.MM.DD.N` (version tags are not live yet; they are being set up).
-- To roll back, run the `rollback` workflow with the previous version tag (being built; until it exists, the Pilot decides how to roll back).
+- To roll back, run the `rollback` workflow with the last production `v` tag before the bad deploy (being built; until it exists, the Pilot decides how to roll back).
 - Cover required environment settings, configuration files, or dependencies the pipeline needs. Never write secrets here.
 
 See the [release protocol](https://github.com/DearDoc-Development/Engineering-Work-Agreements#release-protocol).
