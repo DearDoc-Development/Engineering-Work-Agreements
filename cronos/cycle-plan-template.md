@@ -103,7 +103,6 @@ The plan goes in the Monday ticket. You may also keep a copy at `docs/projects/<
 - [ ] Validator named, if the team asked for one
 - [ ] Cross-repo dependencies sequenced
 - [ ] Restricted area? If yes, Code Owner approver named below
-- [ ] Contributor? If yes, Sponsor named
 
 **Approver (Code Owner, for restricted areas):** <name>
 **Approved at:** YYYY-MM-DD HH:MM

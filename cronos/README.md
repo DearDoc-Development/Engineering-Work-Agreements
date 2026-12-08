@@ -6,7 +6,7 @@ Cronos pairs the speed of vibe coding (natural-language intent → AI-generated 
 
 1. **Agent-ready PRDs** — requirements written so an AI can execute them deterministically, not paragraphs an AI has to interpret.
 2. **One-week cycles** — a fixed cadence that forces validation to happen this week, not "later."
-3. **Independent review** — someone other than the prompter reads the code as an attacker. This catches Author's Bias, the trap where the engineer who prompted the model trusts its confident-sounding output too much. Under the [release protocol](../README.md#release-protocol), Copilot does this at Checkpoint 1 and an engineer with no change in the release does it at Checkpoint 2. A team may also ask someone to validate risky work, but that is optional and is not a release gate.
+3. **Independent review** — someone other than the prompter reads the code as an attacker. This catches Author's Bias, the trap where the engineer who prompted the model trusts its confident-sounding output too much. Under the [release protocol](../README.md#release-protocol), Copilot does this at Checkpoint 1; when Copilot can't approve, a Code Owner who isn't the author does. Checkpoint 2 is a release authorization, not a second code review, except for a `#fix` or `#fast-track`, where the Pilot reads the code. A team may also ask someone to validate risky work, but that is optional and is not a release gate.
 
 Cronos is the build cadence. It organises the work. Code ships through the daily release of the [release protocol](../README.md#release-protocol), not at the end of the cycle.
 

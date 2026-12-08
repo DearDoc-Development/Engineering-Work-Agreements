@@ -29,7 +29,6 @@ A PRD is "agent-ready" when an AI can implement it without asking clarifying que
 | PM          |          | Owns this doc                 |
 | Implementer |          | Owns the build                |
 | Validator (optional) |  | Reviews risky work if the team asks. Not a release gate |
-| Sponsor     |          | Core engineer who reads a contributor's code and checks it in production. Needed if the Implementer is a contributor |
 | Code Owner  |          | Approves the plan and every PR for restricted areas |
 
 **Risk tier:** Low / Medium / High
