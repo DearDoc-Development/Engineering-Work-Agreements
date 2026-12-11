@@ -219,7 +219,7 @@ Popular tools for end-to-end testing include:
 
 #### How this maps to our release
 
-- E2E tests run on staging after every merge to `staging`. For now the author (or the sponsor, for a contributor) does this check by hand and records it in the PR.
+- E2E tests run on staging after every merge to `staging`. For now the author does this check by hand and records it in the PR.
 - Staging holds synthetic data only, never real patient data.
 - After each production deploy, the committer checks their change in production within 30 minutes. See the [release protocol](./README.md#the-route-of-a-change).
 
