@@ -102,7 +102,7 @@ This is a review, not a ship-or-hold decision. Code ships through the daily rele
 
 - **Cycle 4 or 5 = Technical Health Cycle.** No features, just refactors of AI-generated code that's accumulating debt.
 - **Project doc lives at `docs/projects/<name>/`** — single source of truth, not duplicated per repo. Update it as scope evolves; archive when the project ships.
-- **Cross-repo changes coordinate releases.** Backend contract change on `staging` → frontend / integration change must land same cycle.
+- **Cross-repo changes coordinate releases.** Backend contract change on `staging` → frontend / integration change must land same cycle, working without the backend change in production (for example behind a flag that is off) until it is on `main`.
 - **Memory the agent collects belongs to the agent's profile, not the project doc.** Project doc captures decisions and context; agent memory captures collaboration preferences.
 
 ## Failure modes to watch for
