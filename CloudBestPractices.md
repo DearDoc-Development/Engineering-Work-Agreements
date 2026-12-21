@@ -351,6 +351,8 @@ Sometimes a control is disproportionate — a $1,000/month Cloud IDS endpoint fo
 5. A review date, and what ends the exception (project deletion, or graduation to Tier 1 which triggers the full control)
 6. Who approved it
 
+Exceptions are approved by Marian Moldovan or Tyler Freshwater. The approver is never a grantee of the exception they approve.
+
 Exceptions cover infrastructure controls only. They never waive a release gate from the [release protocol](./README.md#release-protocol).
 
 Exceptions are reviewed on their date. One that is still "temporary" at the second review becomes a ticket to implement the control or retire the resource.
